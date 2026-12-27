@@ -1,14 +1,14 @@
-// Default background music used whenever an award doesn't have its own custom audio
-const DEFAULT_AUDIO = "https://macadholokam.github.io/memories-audio/memories.mp3";
+// Default continuous background audio
+const DEFAULT_AUDIO = "Indrajaalam.mp3";
 
 // Add photos by uploading them to this repo (e.g., "abin.jpg") and typing the filename in `photo`.
-// Add custom per-award audio by typing a filename (e.g., "abin.mp3") or a full URL in `audio`.
+// Leave `audio: ""` so Indrajaalam.mp3 keeps playing smoothly across all awards.
 const AWARDS = [
   {
     id: 1,
     title: "Absolute Neelakuyil & Latecomer",
     winner: "Abin Sanu",
-    reason: "Ella divasavum mudangathe 2nd hour ethiyathum athupole ellavarudem photo eduth storage full akkiyathum.",
+    reason: "എല്ലാ ദിവസവും മുടങ്ങാതെ സെക്കൻഡ് അവറിൽ എത്തിയതിനും, എല്ലാവരുടെയും ഫോട്ടോ എടുത്ത് സ്റ്റോറേജ് ഫുൾ ആക്കിയതിനും.",
     photo: "",
     audio: ""
   },
@@ -16,7 +16,7 @@ const AWARDS = [
     id: 2,
     title: "Absolute Ammavan & Sleevachan",
     winner: "Anto",
-    reason: "Kulasthreekalod mathram samsariku oru vidam parupadikal ellam veshamkett anenn vicharom.",
+    reason: "കുലസ്ത്രീകളോട് മാത്രമേ സംസാരിക്കൂ; ഒരുവിധം പരിപാടികളെല്ലാം വേഷംകെട്ടാണെന്നാണ് വിചാരം.",
     photo: "",
     audio: ""
   },
@@ -24,7 +24,7 @@ const AWARDS = [
     id: 3,
     title: "Absolute Kozhi & Aura Farming",
     winner: "Sanal",
-    reason: "Aura vitt oru kalim illa but pennungalde aduth aura oru vishaye illa.",
+    reason: "ഓറ വിട്ടൊരു കളിയില്ല, പക്ഷേ പെണ്ണുങ്ങളുടെ അടുത്ത് ഓറ ഒരു വിഷയമേ അല്ല.",
     photo: "",
     audio: ""
   },
@@ -32,7 +32,7 @@ const AWARDS = [
     id: 4,
     title: "Introvert & തോട്ടി",
     winner: "Noel",
-    reason: "Manushya sannidyam illatha sthalam nokiyulla pokk, classinte swantham konna maran.",
+    reason: "മനുഷ്യസാന്നിധ്യം ഇല്ലാത്ത സ്ഥലം നോക്കിയുള്ള പോക്ക്, ക്ലാസിന്റെ സ്വന്തം കൊന്നമരം.",
     photo: "",
     audio: ""
   },
