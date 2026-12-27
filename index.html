@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MAC ADHOLOKAM AWARDS | MSW 2025–2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Malayalam:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #030303;
+      --gold-light: #fff6cc;
+      --gold-mid: #e6bd4c;
+      --gold-deep: #9c6e12;
+      --gold-grad: linear-gradient(135deg, #7a5209 0%, #e8c252 26%, #fff6c9 50%, #c99622 75%, #6e4a07 100%);
+      --gold-text: linear-gradient(180deg, #fff9db 0%, #f0c954 55%, #b88418 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 52%),
+        radial-gradient(circle at 50% 100%, rgba(184, 134, 27, 0.1), transparent 55%),
+        var(--bg-pure);
+      color: var(--gold-light);
+      font-family: 'Montserrat', 'Noto Sans Malayalam', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating gold dust */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff2b2;
+      box-shadow: 0 0 8px #e6bd4c;
+      opacity: 0;
+      animation: floatSpark var(--dur, 7s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatSpark {
+      0%   { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      15%  { opacity: 0.7; }
+      85%  { opacity: 0.45; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(12, 10, 6, 0.78);
+      border: 1px solid rgba(230, 189, 76, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      color: #090703;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(230, 189, 76, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      letter-spacing: 1.6px;
+      color: rgba(246, 224, 152, 0.72);
+      text-transform: uppercase;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-select, .pill-btn {
+      background: #0b0905;
+      color: #f6df96;
+      border: 1px solid rgba(230, 189, 76, 0.55);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pill-select {
+      max-width: 155px;
+      text-overflow: ellipsis;
+    }
+
+    .pill-btn:hover, .pill-select:hover {
+      border-color: #fff3b8;
+      box-shadow: 0 0 12px rgba(230, 189, 76, 0.35);
+    }
+
+    .pill-btn.active {
+      background: var(--gold-grad);
+      color: #080603;
+      border-color: #fff6cc;
+    }
+
+    /* Main Stage Card */
+    .stage {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      border-radius: 24px;
+      border: 1.4px solid transparent;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(230, 189, 76, 0.14), rgba(6, 5, 3, 0.98) 65%) padding-box,
+        var(--gold-grad) border-box;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.92),
+        0 0 28px rgba(212, 175, 55, 0.16);
+      overflow: hidden;
+      padding: 26px 20px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* ===== CURTAIN OVERLAY ===== */
+    .curtain-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: visibility 0s linear 1.25s;
+    }
+
+    .stage.revealed .curtain-layer {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 51%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #050403 0px,
+          #161108 18px,
+          #090704 34px,
+          #1f170a 50px,
+          #050403 66px
+        );
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.92);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 2px solid rgba(230, 189, 76, 0.72);
+      box-shadow: inset -14px 0 30px rgba(0, 0, 0, 0.85), 4px 0 20px rgba(230, 189, 76, 0.25);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 2px solid rgba(230, 189, 76, 0.72);
+      box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.85), -4px 0 20px rgba(230, 189, 76, 0.25);
+    }
+
+    .stage.revealed .curtain-left {
+      transform: translateX(-104%);
+    }
+
+    .stage.revealed .curtain-right {
+      transform: translateX(104%);
+    }
+
+    /* Gold Top Valance Swag */
+    .curtain-valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: linear-gradient(180deg, #e8c252 0%, #8a5e0d 65%, transparent 100%);
+      opacity: 0.7;
+      z-index: 12;
+      transition: opacity 0.6s ease 0.4s;
+    }
+
+    .stage.revealed .curtain-valance {
+      opacity: 0.2;
+    }
+
+    /* Curtain Front Content (Step 1 Preview before Pull) */
+    .curtain-front {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      padding: 28px 22px;
+      max-width: 90%;
+      border-radius: 20px;
+      background: rgba(6, 5, 3, 0.78);
+      border: 1px solid rgba(230, 189, 76, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9), 0 0 24px rgba(212, 175, 55, 0.2);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .stage.revealed .curtain-front {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .award-counter-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 189, 76, 0.55);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #f6df96;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      background: rgba(230, 189, 76, 0.08);
+    }
+
+    .curtain-award-name {
+      font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
+      font-size: clamp(1.25rem, 4.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.35;
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .curtain-hint {
+      font-size: 0.76rem;
+      color: rgba(255, 243, 184, 0.65);
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+    }
+
+    .reveal-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid #fff5c4;
+      background: var(--gold-grad);
+      color: #090703;
+      font-family: 'Cinzel', serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 26px rgba(230, 189, 76, 0.5);
+      transition: transform 0.18s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .reveal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(255, 232, 138, 0.72);
+    }
+
+    .reveal-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ===== REVEALED CONTENT SEQUENCE ===== */
+
+    /* 1. Award Name Header */
+    .reveal-header {
+      text-align: center;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: opacity 0.65s ease 0.35s, transform 0.65s ease 0.35s;
+    }
+
+    .stage.revealed .reveal-header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-step-tag {
+      font-size: 0.66rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: rgba(230, 189, 76, 0.82);
+      margin-bottom: 6px;
+    }
+
+    .reveal-award-title {
+      font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
+      font-size: clamp(1.2rem, 4.2vw, 1.7rem);
+      font-weight: 700;
+      line-height: 1.3;
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(230, 189, 76, 0.25);
+    }
+
+    /* 2. Aesthetic Certificate Card */
+    .certificate-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      padding: 24px 22px 20px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(230, 189, 76, 0.14), transparent 65%),
+        linear-gradient(160deg, #110e07 0%, #050403 55%, #0d0a05 100%);
+      border: 1.2px solid rgba(230, 189, 76, 0.72);
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 5px rgba(5, 4, 3, 0.9),
+        inset 0 0 0 6px rgba(230, 189, 76, 0.32);
+      text-align: center;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px) scale(0.95);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+    }
+
+    .stage.revealed .certificate-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Certificate Shimmer Sweep */
+    .certificate-card::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 246, 204, 0.16) 50%, transparent 100%);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .stage.revealed .certificate-card::after {
+      animation: certSweep 1.3s ease 1.15s 1 forwards;
+    }
+
+    @keyframes certSweep {
+      0%   { left: -80%; }
+      100% { left: 145%; }
+    }
+
+    .cert-org {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 2.4px;
+      color: #e6bd4c;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cert-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 0.98rem;
+      letter-spacing: 2px;
+      color: #fff6cc;
+      margin: 6px 0 12px;
+      text-transform: uppercase;
+    }
+
+    .cert-divider {
+      width: 90px;
+      height: 1px;
+      margin: 0 auto 12px;
+      background: linear-gradient(90deg, transparent, #e6bd4c, transparent);
+    }
+
+    .cert-presented {
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 243, 184, 0.62);
+      margin-bottom: 5px;
+    }
+
+    .cert-winner {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.25rem, 4.4vw, 1.65rem);
+      font-weight: 800;
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .cert-for {
+      font-size: 0.72rem;
+      color: rgba(246, 224, 152, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .cert-award-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 189, 76, 0.45);
+      background: rgba(230, 189, 76, 0.08);
+      font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff3b8;
+      margin-bottom: 12px;
+    }
+
+    .cert-reason {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      font-style: italic;
+      color: rgba(255, 248, 224, 0.88);
+      max-width: 470px;
+      margin: 0 auto 18px;
+    }
+
+    .cert-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(230, 189, 76, 0.22);
+    }
+
+    .cert-seal-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .wax-seal {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #fff6c9 0%, #e6bd4c 42%, #8e610c 100%);
+      color: #090703;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(230, 189, 76, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      flex-shrink: 0;
+    }
+
+    .cert-batch-mini {
+      font-size: 0.62rem;
+      letter-spacing: 1.2px;
+      color: rgba(246, 224, 152, 0.75);
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .cert-sig-block {
+      text-align: right;
+    }
+
+    .cert-sig-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.35rem;
+      color: #f4d26c;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .cert-sig-label {
+      font-size: 0.62rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255, 243, 184, 0.68);
+      border-top: 1px solid rgba(230, 189, 76, 0.4);
+      padding-top: 4px;
+    }
+
+    /* 3. Glassmorphism Rounded Rectangle Portrait Card (Thin Sleek Golden Outline) */
+    .portrait-glass-card {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      padding: 14px 14px 18px;
+      border-radius: 22px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 245, 200, 0.11) 0%,
+        rgba(255, 232, 150, 0.04) 48%,
+        rgba(12, 10, 6, 0.65) 100%
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(235, 196, 86, 0.78);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.85),
+        0 0 22px rgba(230, 189, 76, 0.2),
+        inset 0 1px 0 rgba(255, 249, 219, 0.42),
+        inset 0 -1px 0 rgba(230, 189, 76, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(34px) scale(0.92);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.3s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.3s;
+    }
+
+    .stage.revealed .portrait-glass-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 201, 84, 0.82);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(230, 189, 76, 0.22), rgba(8, 7, 5, 0.92) 72%);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.7),
+        0 0 14px rgba(230, 189, 76, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .monogram-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(240, 201, 84, 0.8);
+      background: linear-gradient(145deg, rgba(230, 189, 76, 0.2), rgba(10, 8, 4, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff3b8;
+      box-shadow: 0 0 22px rgba(230, 189, 76, 0.25);
+    }
+
+    .placeholder-note {
+      font-size: 0.66rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: rgba(255, 243, 184, 0.52);
+    }
+
+    .portrait-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-align: center;
+      background: var(--gold-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .portrait-tag {
+      font-size: 0.64rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(246, 224, 152, 0.68);
+      margin-top: -6px;
+    }
+
+    /* Bottom Action & Navigation Bar */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gold-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.2px solid rgba(230, 189, 76, 0.65);
+      background: linear-gradient(180deg, #17130a 0%, #050403 100%);
+      color: #fff2b2;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gold-btn:hover {
+      border-color: #fff6cc;
+      box-shadow: 0 0 18px rgba(230, 189, 76, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .gold-btn:active { transform: scale(0.96); }
+
+    .gold-btn.primary {
+      background: var(--gold-grad);
+      color: #090703;
+      border-color: #fff6cc;
+    }
+
+    .progress-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 1.6px;
+      color: rgba(246, 224, 152, 0.85);
+    }
+
+    @media (max-width: 520px) {
+      .stage {
+        padding: 20px 14px 24px;
+        min-height: 500px;
+      }
+      .certificate-card {
+        padding: 20px 15px 16px;
+      }
+      .cert-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .cert-sig-block {
+        text-align: center;
+      }
+      .nav-bar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <audio id="bgmAudio" loop preload="metadata" playsinline></audio>
+
+  <main class="wrap">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-seal">MA</div>
+        <div>
+          <div class="brand-title">MAC ADHOLOKAM AWARDS</div>
+          <div class="brand-sub">MSW 2025–2027</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <select id="awardSelect" class="pill-select" aria-label="Jump to Award"></select>
+        <button id="audioToggleBtn" class="pill-btn" type="button">🔇 Audio Off</button>
+      </div>
+    </header>
+
+    <!-- Main Curtain & Reveal Stage -->
+    <section class="stage" id="stage">
+      <!-- Curtain Overlay -->
+      <div class="curtain-layer" id="curtainLayer">
+        <div class="curtain-valance"></div>
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+
+        <div class="curtain-front">
+          <div class="award-counter-tag" id="curtainCounter">AWARD 01 OF 29</div>
+          <h1 class="curtain-award-name" id="curtainTitle"></h1>
+          <p class="curtain-hint">Tap below to draw the curtains &amp; reveal the winner</p>
+          <button class="reveal-btn" id="revealBtn" type="button">✨ Reveal Award</button>
+        </div>
+      </div>
+
+      <!-- 1. Award Name -->
+      <div class="reveal-header">
+        <div class="reveal-step-tag" id="revealStepTag">MAC ADHOLOKAM • AWARD 01 OF 29</div>
+        <h2 class="reveal-award-title" id="revealTitle"></h2>
+      </div>
+
+      <!-- 2. Certificate -->
+      <article class="certificate-card">
+        <div class="cert-org">MAC ADHOLOKAM • MSW 2025–2027</div>
+        <div class="cert-heading">Certificate of Honor</div>
+        <div class="cert-divider"></div>
+
+        <div class="cert-presented">Proudly Presented To</div>
+        <div class="cert-winner" id="certWinner"></div>
+
+        <div class="cert-for">In Official Recognition Of The Title</div>
+        <div class="cert-award-pill" id="certAward"></div>
+
+        <p class="cert-reason" id="certReason"></p>
+
+        <div class="cert-footer">
+          <div class="cert-seal-wrap">
+            <div class="wax-seal">MA</div>
+            <div class="cert-batch-mini">
+              MAC ADHOLOKAM<br />
+              MSW 2025–2027
+            </div>
+          </div>
+
+          <div class="cert-sig-block">
+            <div class="cert-sig-script">Batch Council</div>
+            <div class="cert-sig-label">Approved by the Batch Council</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Winner Glassmorphism Rounded Rectangle Card -->
+      <div class="portrait-glass-card">
+        <div class="photo-frame" id="photoFrame"></div>
+        <div class="portrait-name" id="portraitName"></div>
+        <div class="portrait-tag">Award Recipient</div>
+      </div>
+    </section>
+
+    <!-- Navigation & Actions -->
+    <nav class="nav-bar">
+      <div class="nav-group">
+        <button class="gold-btn" id="prevBtn" type="button">← Prev</button>
+        <span class="progress-text" id="progressText">01 / 29</span>
+        <button class="gold-btn primary" id="nextBtn" type="button">Next →</button>
+      </div>
+
+      <div class="nav-group">
+        <button class="gold-btn" id="replayBtn" type="button">↻ Replay</button>
+        <button class="gold-btn" id="shareBtn" type="button">Share</button>
+      </div>
+    </nav>
+  </main>
+
+  <script src="awards.js"></script>
+  <script>
+    const stage = document.getElementById("stage");
+    const curtainCounter = document.getElementById("curtainCounter");
+    const curtainTitle = document.getElementById("curtainTitle");
+    const revealStepTag = document.getElementById("revealStepTag");
+    const revealTitle = document.getElementById("revealTitle");
+    const certWinner = document.getElementById("certWinner");
+    const certAward = document.getElementById("certAward");
+    const certReason = document.getElementById("certReason");
+    const photoFrame = document.getElementById("photoFrame");
+    const portraitName = document.getElementById("portraitName");
+    const progressText = document.getElementById("progressText");
+    const awardSelect = document.getElementById("awardSelect");
+    const bgmAudio = document.getElementById("bgmAudio");
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+
+    let currentIndex = 0;
+    let isMuted = false;
+
+    // Generate subtle gold sparkles
+    const sparkWrap = document.getElementById("sparkles");
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement("span");
+      s.className = "spark";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.setProperty("--dur", (5 + Math.random() * 6).toFixed(1) + "s");
+      s.style.setProperty("--delay", (-Math.random() * 7).toFixed(1) + "s");
+      sparkWrap.appendChild(s);
+    }
+
+    // Populate dropdown selector
+    AWARDS.forEach((award, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      const num = String(award.id).padStart(2, "0");
+      opt.textContent = `${num}. ${award.winner ? award.winner : award.title}`;
+      awardSelect.appendChild(opt);
+    });
+
+    function getInitials(name) {
+      if (!name) return "MA";
+      return name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part[0].toUpperCase())
+        .join("");
+    }
+
+    // Subtle golden harp/chime sound when curtain opens (Web Audio API)
+    function playRevealChime() {
+      if (isMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          const start = ctx.currentTime + i * 0.085;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.09, start + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.9);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.95);
+        });
+      } catch (e) {}
+    }
+
+    function updateAudioButton() {
+      if (!bgmAudio.paused && !isMuted) {
+        audioToggleBtn.textContent = "🔊 Audio On";
+        audioToggleBtn.classList.add("active");
+      } else {
+        audioToggleBtn.textContent = "🔇 Audio Off";
+        audioToggleBtn.classList.remove("active");
+      }
+    }
+
+    function playAwardAudio(award) {
+      if (isMuted) return;
+      const src = award.audio && award.audio.trim() ? award.audio.trim() : DEFAULT_AUDIO;
+      if (!bgmAudio.src || !bgmAudio.src.endsWith(src)) {
+        bgmAudio.src = src;
+      }
+      bgmAudio.volume = 0.42;
+      bgmAudio.play().then(updateAudioButton).catch(updateAudioButton);
+    }
+
+    function renderPhoto(award) {
+      photoFrame.innerHTML = "";
+      const displayName = award.winner || "To Be Announced";
+
+      if (award.photo && award.photo.trim()) {
+        const img = document.createElement("img");
+        img.src = award.photo.trim();
+        img.alt = displayName;
+        img.onerror = () => renderPlaceholder(displayName);
+        photoFrame.appendChild(img);
+      } else {
+        renderPlaceholder(displayName);
+      }
+    }
+
+    function renderPlaceholder(name) {
+      photoFrame.innerHTML = "";
+      const box = document.createElement("div");
+      box.className = "photo-placeholder";
+
+      const circle = document.createElement("div");
+      circle.className = "monogram-circle";
+      circle.textContent = getInitials(name === "To Be Announced" ? "MA" : name);
+
+      const note = document.createElement("div");
+      note.className = "placeholder-note";
+      note.textContent = name === "To Be Announced" ? "Awaiting Reveal" : "Portrait Loading Soon";
+
+      box.appendChild(circle);
+      box.appendChild(note);
+      photoFrame.appendChild(box);
+    }
+
+    function loadAward(index, keepAudioPaused = true) {
+      currentIndex = (index + AWARDS.length) % AWARDS.length;
+      const award = AWARDS[currentIndex];
+      const num = String(award.id).padStart(2, "0");
+      const total = String(AWARDS.length).padStart(2, "0");
+
+      // Reset curtain closed for step-by-step showcase
+      stage.classList.remove("revealed");
+      if (keepAudioPaused) {
+        bgmAudio.pause();
+        updateAudioButton();
+      }
+
+      const winnerText = award.winner && award.winner.trim() ? award.winner.trim() : "To Be Announced";
+      const reasonText = award.reason && award.reason.trim()
+        ? `“${award.reason.trim()}”`
+        : "“Official citation will be revealed soon by the MAC Adholokam Batch Council.”";
+
+      curtainCounter.textContent = `AWARD ${num} OF ${total}`;
+      curtainTitle.textContent = award.title;
+      revealStepTag.textContent = `MAC ADHOLOKAM • AWARD ${num} OF ${total}`;
+      revealTitle.textContent = award.title;
+
+      certWinner.textContent = winnerText;
+      certAward.textContent = award.title;
+      certReason.textContent = reasonText;
+
+      portraitName.textContent = winnerText;
+      renderPhoto(award);
+
+      progressText.textContent = `${num} / ${total}`;
+      awardSelect.value = currentIndex;
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("a", award.id);
+        window.history.replaceState({}, "", url);
+      } catch (e) {}
+    }
+
+    function openCurtains() {
+      const award = AWARDS[currentIndex];
+      stage.classList.add("revealed");
+      playRevealChime();
+      playAwardAudio(award);
+    }
+
+    document.getElementById("revealBtn").addEventListener("click", openCurtains);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      loadAward(currentIndex - 1);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      loadAward(currentIndex + 1);
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      stage.classList.remove("revealed");
+      bgmAudio.pause();
+      bgmAudio.currentTime = 0;
+      updateAudioButton();
+    });
+
+    awardSelect.addEventListener("change", (e) => {
+      loadAward(parseInt(e.target.value, 10));
+    });
+
+    audioToggleBtn.addEventListener("click", () => {
+      if (bgmAudio.paused) {
+        isMuted = false;
+        playAwardAudio(AWARDS[currentIndex]);
+      } else {
+        isMuted = true;
+        bgmAudio.pause();
+        updateAudioButton();
+      }
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("shareBtn");
+      const award = AWARDS[currentIndex];
+      const shareData = {
+        title: `${award.title} | MAC ADHOLOKAM AWARDS`,
+        text: award.winner
+          ? `Check out ${award.winner}'s award — "${award.title}" on MAC ADHOLOKAM!`
+          : `Check out the MAC ADHOLOKAM Awards!`,
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        btn.textContent = "✓ Copied";
+        setTimeout(() => { btn.textContent = "Share"; }, 1800);
+      } catch {
+        btn.textContent = "Share N/A";
+        setTimeout(() => { btn.textContent = "Share"; }, 1800);
+      }
+    });
+
+    // Check URL for direct award link (?a=3)
+    const params = new URLSearchParams(window.location.search);
+    const startId = parseInt(params.get("a"), 10);
+    const startIdx = !isNaN(startId) ? AWARDS.findIndex(a => a.id === startId) : 0;
+    loadAward(startIdx >= 0 ? startIdx : 0);
+  </script>
+</body>
+</html>
