@@ -23,6 +23,7 @@
       width: 100%;
       height: 100%;
       background: var(--bg-pure);
+      overflow-x: hidden;
     }
 
     body {
@@ -33,7 +34,6 @@
         var(--bg-pure);
       color: var(--gold-light);
       font-family: 'Montserrat', 'Noto Sans Malayalam', system-ui, sans-serif;
-      overflow-x: hidden;
     }
 
     /* ===== BACKGROUND GOLD PARTICLES ===== */
@@ -99,27 +99,28 @@
       100% { transform: translate3d(var(--drift, -24px), -12vh, 0) scale(1.25); opacity: 0; }
     }
 
-    /* ===== MOBILE-FIRST FULL-SCREEN APP SHELL ===== */
+    /* ===== FULL-SCREEN PHONE SHELL (NO TOP/BOTTOM BLANK SPACE) ===== */
     .app-shell {
       position: relative;
       z-index: 2;
       width: 100%;
+      height: 100dvh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* ===== 1. TOP BAR (DOCKED TO TOP EDGE ON PHONES) ===== */
+    /* ===== 1. TOP BAR (PINNED TO VERY TOP EDGE) ===== */
     .top-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: max(10px, env(safe-area-inset-top)) 12px 10px;
-      background: rgba(8, 6, 4, 0.92);
-      border-bottom: 1px solid rgba(230, 189, 76, 0.36);
+      gap: 6px;
+      padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+      background: rgba(8, 6, 4, 0.94);
+      border-bottom: 1px solid rgba(230, 189, 76, 0.38);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       flex-shrink: 0;
@@ -175,34 +176,33 @@
 
     .brand-title {
       font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.4px;
       color: #fffdf4;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       text-shadow: 0 0 10px rgba(230, 189, 76, 0.35);
     }
 
     .brand-sub {
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       letter-spacing: 1.2px;
       color: #e6bd4c;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .pill-select, .pill-btn {
       background: #0b0905;
       color: #f6df96;
-      border: 1px solid rgba(230, 189, 76, 0.55);
+      border: 1px solid rgba(230, 189, 76, 0.58);
       border-radius: 999px;
       font-family: inherit;
       font-weight: 600;
@@ -213,38 +213,46 @@
     }
 
     .pill-select {
-      max-width: 106px;
-      height: 34px;
-      padding: 0 9px;
-      font-size: 0.68rem;
+      width: 86px;
+      height: 32px;
+      padding: 0 7px;
+      font-size: 0.66rem;
       text-overflow: ellipsis;
     }
 
     .icon-pill-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.88rem;
+    }
+
+    .icon-pill-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      display: block;
     }
 
     .pill-btn.active {
       background: var(--gold-grad);
       color: #080603;
       border-color: #fff6cc;
+      box-shadow: 0 0 12px rgba(230, 189, 76, 0.45);
     }
 
-    /* ===== 2. FULL-BLEED MIDDLE STAGE ===== */
+    /* ===== 2. FULL-HEIGHT MIDDLE STAGE ===== */
     .stage {
       position: relative;
       flex: 1;
+      min-height: 0;
       width: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      padding: 14px 14px 14px;
+      padding: 10px 10px 10px;
+      gap: 10px;
       overflow: hidden;
     }
 
@@ -321,14 +329,14 @@
       transition: opacity 0.6s ease 0.35s;
     }
 
-    .stage.revealed .curtain-valance { opacity: 0.18; }
+    .stage.revealed .curtain-valance { opacity: 0.16; }
 
     .curtain-front {
       position: relative;
       z-index: 18;
       text-align: center;
       padding: 26px 20px;
-      width: min(90%, 440px);
+      width: min(92%, 440px);
       border-radius: 20px;
       background: rgba(5, 4, 3, 0.88);
       border: 1.4px solid rgba(230, 189, 76, 0.65);
@@ -396,12 +404,9 @@
 
     .reveal-btn:active { transform: scale(0.96); }
 
-    /* ===== AWARD TITLE AT UPPER EDGE OF STAGE (NOT CROWDED INTO CENTER) ===== */
+    /* ===== AWARD TITLE PLAQUE AT TOP OF STAGE ===== */
     .reveal-header {
       width: 100%;
-      text-align: center;
-      padding: 2px 6px 10px;
-      border-bottom: 1px solid rgba(230, 189, 76, 0.2);
       flex-shrink: 0;
       opacity: 0;
       transform: translateY(-10px);
@@ -413,41 +418,53 @@
       transform: translateY(0);
     }
 
+    .reveal-title-plaque {
+      width: 100%;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(18, 14, 8, 0.96) 0%, rgba(5, 4, 3, 0.98) 100%);
+      border: 1.2px solid rgba(235, 196, 86, 0.62);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 248, 214, 0.2);
+    }
+
     .reveal-step-tag {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #e6bd4c;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .reveal-award-title {
       font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
-      font-size: clamp(1.12rem, 4.6vw, 1.55rem);
+      font-size: clamp(1.06rem, 4.5vw, 1.48rem);
       font-weight: 800;
-      line-height: 1.28;
+      line-height: 1.25;
       color: #ffffff;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 18px rgba(230, 189, 76, 0.58);
     }
 
-    /* ===== DEDICATED CENTER ZONE — ONLY THE FLIP CARD IS CENTERED ===== */
+    /* ===== CENTER CARD ZONE — FILLS AVAILABLE STAGE HEIGHT CLEANLY ===== */
     .card-center-zone {
       flex: 1;
+      min-height: 0;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 0 6px;
     }
 
     .flip-scene {
       width: 100%;
-      max-width: 440px;
+      height: 100%;
+      max-width: 520px;
+      max-height: 640px;
       perspective: 1400px;
       -webkit-perspective: 1400px;
       opacity: 0;
-      transform: translateY(20px) scale(0.95);
+      transform: translateY(18px) scale(0.96);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
     }
 
@@ -459,6 +476,7 @@
     .flip-card {
       position: relative;
       width: 100%;
+      height: 100%;
       display: grid;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
@@ -477,6 +495,7 @@
     .flip-face {
       grid-area: 1 / 1;
       width: 100%;
+      height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 20px;
@@ -485,26 +504,25 @@
     .flip-card.is-flipped .flip-front { pointer-events: none; }
     .flip-card:not(.is-flipped) .flip-back { pointer-events: none; }
 
-    /* --- FRONT FACE: CERTIFICATE --- */
+    /* --- FRONT FACE: CERTIFICATE (EVENLY DISTRIBUTED ACROSS FULL HEIGHT) --- */
     .flip-front {
       transform: rotateY(0deg);
       position: relative;
-      padding: 20px 16px 16px;
+      padding: 20px 18px 16px;
       background:
         radial-gradient(circle at 50% 0%, rgba(230, 189, 76, 0.14), transparent 65%),
         linear-gradient(160deg, #110e07 0%, #050403 55%, #0d0a05 100%);
-      border: 1.3px solid rgba(230, 189, 76, 0.78);
+      border: 1.4px solid rgba(230, 189, 76, 0.78);
       box-shadow:
-        0 16px 44px rgba(0, 0, 0, 0.9),
+        0 14px 40px rgba(0, 0, 0, 0.9),
         0 0 24px rgba(212, 175, 55, 0.16),
-        inset 0 0 0 5px rgba(5, 4, 3, 0.9),
-        inset 0 0 0 6px rgba(230, 189, 76, 0.32);
+        inset 0 0 0 5px rgba(5, 4, 3, 0.92),
+        inset 0 0 0 6px rgba(230, 189, 76, 0.34);
       text-align: center;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 365px;
     }
 
     .flip-front::after {
@@ -528,10 +546,16 @@
       100% { left: 145%; }
     }
 
+    .cert-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .cert-org {
       font-family: 'Cinzel', serif;
-      font-size: 0.62rem;
-      letter-spacing: 1.8px;
+      font-size: 0.66rem;
+      letter-spacing: 2px;
       color: #e6bd4c;
       font-weight: 700;
       text-transform: uppercase;
@@ -539,69 +563,79 @@
 
     .cert-heading {
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      letter-spacing: 1.8px;
+      font-size: clamp(0.96rem, 3.8vw, 1.12rem);
+      letter-spacing: 2.2px;
       color: #fff6cc;
-      margin: 4px 0 9px;
+      margin: 5px 0 10px;
       text-transform: uppercase;
     }
 
     .cert-divider {
-      width: 80px;
+      width: 90px;
       height: 1px;
-      margin: 0 auto 10px;
       background: linear-gradient(90deg, transparent, #e6bd4c, transparent);
     }
 
+    .cert-middle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+
     .cert-presented {
-      font-size: 0.62rem;
-      letter-spacing: 1.4px;
+      font-size: 0.66rem;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.66);
-      margin-bottom: 4px;
+      color: rgba(255, 243, 184, 0.68);
     }
 
     .cert-winner {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.28rem, 5.2vw, 1.68rem);
+      font-size: clamp(1.45rem, 6.2vw, 1.9rem);
       font-weight: 800;
       background: var(--gold-text);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: 7px;
+      line-height: 1.2;
     }
 
     .cert-for {
-      font-size: 0.66rem;
-      color: rgba(246, 224, 152, 0.74);
-      margin-bottom: 7px;
+      font-size: 0.7rem;
+      color: rgba(246, 224, 152, 0.76);
     }
 
     .cert-award-pill {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
       border: 1.3px solid #e8c252;
       background: #040404;
       font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
-      font-size: 0.82rem;
+      font-size: clamp(0.8rem, 3.4vw, 0.92rem);
       font-weight: 700;
       color: #ffffff;
       text-shadow: 0 0 12px rgba(230, 189, 76, 0.45);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8), 0 0 12px rgba(230, 189, 76, 0.22);
-      margin-bottom: 12px;
     }
 
     .cert-reason {
       font-family: 'Noto Sans Malayalam', sans-serif;
-      font-size: 0.88rem;
+      font-size: clamp(0.9rem, 3.8vw, 1.04rem);
       font-weight: 500;
-      line-height: 1.68;
+      line-height: 1.72;
       color: #fffaf0;
-      max-width: 460px;
-      margin: 0 auto 14px;
-      padding: 0 4px;
+      max-width: 440px;
+      padding: 4px 6px 0;
+    }
+
+    .cert-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .cert-footer {
@@ -609,20 +643,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid rgba(230, 189, 76, 0.24);
     }
 
     .cert-seal-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       text-align: left;
     }
 
     .wax-seal {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1.5px solid #e8c252;
       background: #080603;
@@ -635,11 +669,11 @@
     }
 
     .cert-batch-mini {
-      font-size: 0.55rem;
+      font-size: 0.58rem;
       letter-spacing: 0.9px;
-      color: rgba(246, 224, 152, 0.82);
+      color: rgba(246, 224, 152, 0.84);
       text-transform: uppercase;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .cert-sig-block {
@@ -648,32 +682,32 @@
 
     .cert-sig-script {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.24rem;
+      font-size: 1.38rem;
       color: #f4d26c;
       line-height: 1;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .cert-sig-label {
-      font-size: 0.52rem;
+      font-size: 0.54rem;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.72);
+      color: rgba(255, 243, 184, 0.74);
       border-top: 1px solid rgba(230, 189, 76, 0.42);
-      padding-top: 3px;
+      padding-top: 4px;
     }
 
     /* ===== ANIMATED HAND TAP INSTRUCTION ===== */
     .tap-hand-guide {
-      margin: 12px auto 0;
+      margin: 0 auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 6px 14px;
+      gap: 8px;
+      padding: 7px 16px;
       border-radius: 999px;
       background: rgba(230, 189, 76, 0.14);
-      border: 1px solid rgba(240, 201, 84, 0.65);
+      border: 1px solid rgba(240, 201, 84, 0.68);
       box-shadow: 0 0 14px rgba(230, 189, 76, 0.25);
     }
 
@@ -722,9 +756,9 @@
     }
 
     .tap-guide-text {
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       color: #fff6cc;
     }
@@ -735,7 +769,7 @@
 
     @keyframes guideGlow {
       0%, 100% { box-shadow: 0 0 10px rgba(230, 189, 76, 0.25); }
-      50%      { box-shadow: 0 0 22px rgba(255, 232, 138, 0.65); }
+      50%      { box-shadow: 0 0 22px rgba(255, 232, 138, 0.68); }
     }
 
     /* --- BACK FACE: GLASSMORPHISM WINNER PORTRAIT --- */
@@ -744,38 +778,37 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
+      justify-content: space-evenly;
+      padding: 20px 18px;
       background: linear-gradient(
         145deg,
-        rgba(255, 245, 200, 0.12) 0%,
+        rgba(255, 245, 200, 0.13) 0%,
         rgba(255, 232, 150, 0.04) 48%,
-        rgba(10, 8, 5, 0.76) 100%
+        rgba(10, 8, 5, 0.78) 100%
       );
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1.1px solid rgba(235, 196, 86, 0.85);
+      border: 1.2px solid rgba(235, 196, 86, 0.85);
       box-shadow:
         0 18px 44px rgba(0, 0, 0, 0.9),
         0 0 24px rgba(230, 189, 76, 0.22),
         inset 0 1px 0 rgba(255, 249, 219, 0.42),
         inset 0 -1px 0 rgba(230, 189, 76, 0.18);
-      gap: 12px;
       overflow: hidden;
     }
 
     .photo-frame {
       position: relative;
-      width: min(225px, 60vw);
+      width: clamp(195px, 60vw, 275px);
       aspect-ratio: 4 / 5;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(240, 201, 84, 0.9);
+      border: 1.2px solid rgba(240, 201, 84, 0.92);
       background:
         radial-gradient(circle at 50% 35%, rgba(230, 189, 76, 0.22), rgba(8, 7, 5, 0.94) 72%);
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.78),
-        0 0 16px rgba(230, 189, 76, 0.22);
+        0 12px 30px rgba(0, 0, 0, 0.8),
+        0 0 18px rgba(230, 189, 76, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -794,14 +827,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       padding: 16px;
       text-align: center;
     }
 
     .monogram-circle {
-      width: 76px;
-      height: 76px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       border: 1.2px solid rgba(240, 201, 84, 0.82);
       background: linear-gradient(145deg, rgba(230, 189, 76, 0.2), rgba(10, 8, 4, 0.92));
@@ -809,58 +842,63 @@
       align-items: center;
       justify-content: center;
       font-family: 'Cinzel', serif;
-      font-size: 1.7rem;
+      font-size: 1.85rem;
       font-weight: 700;
       color: #fff3b8;
       box-shadow: 0 0 22px rgba(230, 189, 76, 0.25);
     }
 
     .placeholder-note {
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.58);
+      color: rgba(255, 243, 184, 0.62);
+    }
+
+    .portrait-meta {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .portrait-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.22rem;
+      font-size: 1.38rem;
       font-weight: 700;
       letter-spacing: 1.2px;
-      text-align: center;
       color: #fffef5;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 0 14px rgba(230, 189, 76, 0.4);
     }
 
     .portrait-tag {
-      font-size: 0.64rem;
-      letter-spacing: 1.8px;
+      font-size: 0.66rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #e6bd4c;
-      margin-top: -6px;
     }
 
     .back-flip-hint {
-      font-size: 0.64rem;
-      letter-spacing: 0.9px;
+      font-size: 0.66rem;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.72);
-      padding: 5px 13px;
+      color: rgba(255, 243, 184, 0.76);
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(230, 189, 76, 0.38);
-      background: rgba(5, 4, 3, 0.58);
+      border: 1px solid rgba(230, 189, 76, 0.42);
+      background: rgba(5, 4, 3, 0.62);
     }
 
-    /* ===== 3. BOTTOM NAVIGATION BAR (DOCKED TO BOTTOM EDGE ON PHONES) ===== */
+    /* ===== 3. BOTTOM NAVIGATION BAR (PINNED TO VERY BOTTOM EDGE) ===== */
     .nav-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
-      background: rgba(8, 6, 4, 0.92);
-      border-top: 1px solid rgba(230, 189, 76, 0.36);
+      padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+      background: rgba(8, 6, 4, 0.94);
+      border-top: 1px solid rgba(230, 189, 76, 0.38);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       flex-shrink: 0;
@@ -910,17 +948,21 @@
       text-align: center;
     }
 
-    /* ===== SHORT PHONE / SMALL EMBED SAFETY ===== */
-    @media (max-height: 620px) and (max-width: 767px) {
-      .stage { padding: 8px 12px; }
-      .reveal-header { padding: 0 4px 6px; }
-      .card-center-zone { padding: 8px 0 4px; }
-      .flip-front { min-height: 0; padding: 14px 13px 12px; }
-      .cert-reason { font-size: 0.82rem; line-height: 1.5; margin-bottom: 10px; }
-      .photo-frame { width: 165px; }
+    /* ===== SHORT PHONE / COMPACT EMBED SAFETY ===== */
+    @media (max-height: 640px) and (max-width: 767px) {
+      .stage { padding: 8px; gap: 7px; }
+      .reveal-title-plaque { padding: 7px 10px; }
+      .flip-front { padding: 13px 13px 11px; }
+      .cert-heading { margin: 3px 0 6px; font-size: 0.86rem; }
+      .cert-middle { gap: 5px; padding: 2px 0; }
+      .cert-winner { font-size: 1.25rem; }
+      .cert-reason { font-size: 0.82rem; line-height: 1.5; }
+      .cert-bottom { gap: 8px; }
+      .wax-seal { width: 34px; height: 34px; }
+      .photo-frame { width: 155px; }
     }
 
-    /* ===== LAPTOP / DESKTOP PRIORITY (SECONDARY TO PHONE) ===== */
+    /* ===== LAPTOP / DESKTOP LAYOUT ===== */
     @media (min-width: 768px) {
       body {
         display: flex;
@@ -931,7 +973,8 @@
 
       .app-shell {
         max-width: 820px;
-        min-height: min(760px, calc(100dvh - 36px));
+        height: min(760px, calc(100dvh - 36px));
+        min-height: 0;
         border-radius: 24px;
         border: 1.4px solid rgba(230, 189, 76, 0.55);
         background: rgba(6, 5, 3, 0.94);
@@ -941,29 +984,12 @@
         overflow: hidden;
       }
 
-      .top-bar {
-        padding: 12px 22px;
-      }
-
-      .brand-seal {
-        width: 40px;
-        height: 40px;
-      }
-
-      .brand-title {
-        font-size: 0.96rem;
-        letter-spacing: 1.3px;
-      }
-
-      .brand-sub {
-        font-size: 0.64rem;
-      }
-
-      .pill-select {
-        max-width: 190px;
-        font-size: 0.76rem;
-        padding: 0 13px;
-      }
+      .top-bar { padding: 12px 22px; }
+      .brand-seal { width: 40px; height: 40px; }
+      .brand-title { font-size: 0.96rem; letter-spacing: 1.2px; }
+      .brand-sub { font-size: 0.64rem; }
+      .pill-select { width: 185px; height: 34px; font-size: 0.76rem; padding: 0 12px; }
+      .icon-pill-btn { width: 36px; height: 36px; }
 
       .pill-btn:hover, .pill-select:hover, .gold-btn:hover {
         border-color: #fff6cc;
@@ -975,45 +1001,15 @@
         box-shadow: 0 10px 32px rgba(255, 232, 138, 0.75);
       }
 
-      .stage {
-        padding: 18px 28px;
-      }
+      .stage { padding: 16px 26px; gap: 14px; }
+      .flip-scene { max-width: 580px; }
+      .flip-front { padding: 26px 28px 20px; }
+      .wax-seal { width: 46px; height: 46px; }
+      .photo-frame { width: 245px; }
 
-      .flip-scene {
-        max-width: 560px;
-      }
-
-      .flip-front {
-        padding: 26px 26px 20px;
-        min-height: 410px;
-      }
-
-      .cert-reason {
-        font-size: 0.94rem;
-      }
-
-      .wax-seal {
-        width: 46px;
-        height: 46px;
-      }
-
-      .photo-frame {
-        width: 240px;
-      }
-
-      .nav-bar {
-        padding: 12px 22px;
-      }
-
-      .gold-btn {
-        padding: 9px 18px;
-        font-size: 0.76rem;
-      }
-
-      .progress-text {
-        font-size: 0.82rem;
-        min-width: 66px;
-      }
+      .nav-bar { padding: 12px 22px; }
+      .gold-btn { padding: 9px 18px; font-size: 0.76rem; }
+      .progress-text { font-size: 0.82rem; min-width: 66px; }
     }
   </style>
 </head>
@@ -1027,7 +1023,7 @@
   <audio id="bgmAudio" preload="auto" playsinline></audio>
 
   <div class="app-shell">
-    <!-- 1. TOP BAR (Docked to Top Edge) -->
+    <!-- 1. TOP BAR -->
     <header class="top-bar">
       <div class="brand-block">
         <div class="brand-seal">
@@ -1039,19 +1035,19 @@
           <span class="seal-fallback">MA</span>
         </div>
         <div class="brand-text">
-          <div class="brand-title">MAC ADHOLOKAM AWARDS</div>
+          <div class="brand-title">MAC ADHOLOKAM</div>
           <div class="brand-sub">MSW 2025–2027</div>
         </div>
       </div>
 
       <div class="top-controls">
         <select id="awardSelect" class="pill-select" aria-label="Jump to Award"></select>
-        <button id="audioToggleBtn" class="pill-btn icon-pill-btn" type="button" title="Toggle Audio" aria-label="Toggle Audio">🔇</button>
-        <button id="fullscreenBtn" class="pill-btn icon-pill-btn" type="button" title="Full Screen" aria-label="Full Screen">⛶</button>
+        <button id="audioToggleBtn" class="pill-btn icon-pill-btn" type="button" title="Toggle Audio" aria-label="Toggle Audio"></button>
+        <button id="fullscreenBtn" class="pill-btn icon-pill-btn" type="button" title="Full Screen" aria-label="Full Screen"></button>
       </div>
     </header>
 
-    <!-- 2. FULL-SCREEN STAGE -->
+    <!-- 2. FULL-HEIGHT STAGE -->
     <section class="stage" id="stage">
       <!-- Curtain Overlay -->
       <div class="curtain-layer" id="curtainLayer">
@@ -1067,33 +1063,35 @@
         </div>
       </div>
 
-      <!-- Award Title Aligned to Upper Stage -->
+      <!-- Award Title Plaque -->
       <div class="reveal-header">
-        <div class="reveal-step-tag" id="revealStepTag">MAC ADHOLOKAM • AWARD 01 OF 29</div>
-        <h2 class="reveal-award-title" id="revealTitle"></h2>
+        <div class="reveal-title-plaque">
+          <div class="reveal-step-tag" id="revealStepTag">MAC ADHOLOKAM • AWARD 01 OF 29</div>
+          <h2 class="reveal-award-title" id="revealTitle"></h2>
+        </div>
       </div>
 
-      <!-- Dedicated Center Zone: ONLY the Certificate / Portrait Card -->
+      <!-- Center Zone: Full-Height 3D Flip Card -->
       <div class="card-center-zone">
         <div class="flip-scene">
           <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Tap to flip between Certificate and Winner Portrait">
             <!-- FRONT: CERTIFICATE -->
             <article class="flip-face flip-front">
-              <div>
+              <div class="cert-top">
                 <div class="cert-org">MAC ADHOLOKAM • MSW 2025–2027</div>
                 <div class="cert-heading">Certificate of Honor</div>
                 <div class="cert-divider"></div>
+              </div>
 
+              <div class="cert-middle">
                 <div class="cert-presented">Proudly Presented To</div>
                 <div class="cert-winner" id="certWinner"></div>
-
                 <div class="cert-for">In Official Recognition Of The Title</div>
                 <div class="cert-award-pill" id="certAward"></div>
-
                 <p class="cert-reason" id="certReason"></p>
               </div>
 
-              <div>
+              <div class="cert-bottom">
                 <div class="cert-footer">
                   <div class="cert-seal-wrap">
                     <div class="wax-seal">
@@ -1132,8 +1130,10 @@
             <!-- BACK: GLASSMORPHISM ROUNDED RECTANGLE PORTRAIT -->
             <div class="flip-face flip-back">
               <div class="photo-frame" id="photoFrame"></div>
-              <div class="portrait-name" id="portraitName"></div>
-              <div class="portrait-tag">Award Recipient</div>
+              <div class="portrait-meta">
+                <div class="portrait-name" id="portraitName"></div>
+                <div class="portrait-tag">Award Recipient</div>
+              </div>
               <div class="back-flip-hint">↻ Tap to view certificate</div>
             </div>
           </div>
@@ -1141,7 +1141,7 @@
       </div>
     </section>
 
-    <!-- 3. BOTTOM NAVIGATION BAR (Docked to Bottom Edge) -->
+    <!-- 3. BOTTOM NAVIGATION BAR -->
     <nav class="nav-bar">
       <div class="nav-group">
         <button class="gold-btn" id="prevBtn" type="button">← Prev</button>
@@ -1158,7 +1158,12 @@
 
   <script src="awards.js"></script>
   <script>
-    const AUDIO_START_TIME = 9; // Skip first 9 seconds of the song
+    const AUDIO_START_TIME = 9; // Skip first 9 seconds of Indrajaalam.mp3
+
+    const ICON_SOUND_ON = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+    const ICON_SOUND_OFF = '<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
+    const ICON_FS_ENTER = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+    const ICON_FS_EXIT = '<svg viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>';
 
     const stage = document.getElementById("stage");
     const flipCard = document.getElementById("flipCard");
@@ -1256,10 +1261,10 @@
 
     function updateAudioButton() {
       if (!bgmAudio.paused && !userMuted) {
-        audioToggleBtn.textContent = "🔊";
+        audioToggleBtn.innerHTML = ICON_SOUND_ON;
         audioToggleBtn.classList.add("active");
       } else {
-        audioToggleBtn.textContent = "🔇";
+        audioToggleBtn.innerHTML = ICON_SOUND_OFF;
         audioToggleBtn.classList.remove("active");
       }
     }
@@ -1444,7 +1449,7 @@
 
     function updateFullscreenBtn() {
       const isFS = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      fullscreenBtn.textContent = isFS ? "✕" : "⛶";
+      fullscreenBtn.innerHTML = isFS ? ICON_FS_EXIT : ICON_FS_ENTER;
       fullscreenBtn.classList.toggle("active", isFS);
     }
 
@@ -1500,6 +1505,10 @@
         setTimeout(() => { btn.textContent = "Share"; }, 1800);
       }
     });
+
+    // Initialize icons & load first award
+    updateAudioButton();
+    updateFullscreenBtn();
 
     const params = new URLSearchParams(window.location.search);
     const startId = parseInt(params.get("a"), 10);
