@@ -6,7 +6,7 @@
   <title>MAC ADHOLOKAM AWARDS | MSW 2025–2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Malayalam:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-pure: #030303;
@@ -19,6 +19,11 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      width: 100%;
+      min-height: 100%;
+    }
+
     body {
       min-height: 100vh;
       background:
@@ -30,7 +35,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 14px 36px;
+      justify-content: center;
+      padding: 16px 12px 26px;
       overflow-x: hidden;
     }
 
@@ -66,23 +72,23 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 980px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    /* Top Header Bar */
+    /* ===== TOP HEADER BAR ===== */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      padding: 10px 14px;
+      padding: 10px 16px;
       border-radius: 16px;
-      background: rgba(12, 10, 6, 0.78);
-      border: 1px solid rgba(230, 189, 76, 0.32);
+      background: rgba(10, 8, 5, 0.85);
+      border: 1px solid rgba(230, 189, 76, 0.35);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -90,40 +96,59 @@
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
+    /* Round Logo Container (Top Bar) */
     .brand-seal {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
+      border: 1.6px solid #e8c252;
+      background: #080603;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(230, 189, 76, 0.48);
+      flex-shrink: 0;
+    }
+
+    .brand-seal img,
+    .wax-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .seal-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
       background: var(--gold-grad);
       color: #090703;
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: 0.78rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 14px rgba(230, 189, 76, 0.45);
-      flex-shrink: 0;
+      font-size: 0.82rem;
     }
 
     .brand-title {
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      letter-spacing: 1.4px;
-      background: var(--gold-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      letter-spacing: 1.3px;
+      color: #fffdf4;
+      text-shadow: 0 0 12px rgba(230, 189, 76, 0.35);
     }
 
     .brand-sub {
       font-size: 0.66rem;
       letter-spacing: 1.6px;
-      color: rgba(246, 224, 152, 0.72);
+      color: #e6bd4c;
       text-transform: uppercase;
     }
 
@@ -138,17 +163,18 @@
       color: #f6df96;
       border: 1px solid rgba(230, 189, 76, 0.55);
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 8px 13px;
       font-family: inherit;
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
     .pill-select {
-      max-width: 155px;
+      max-width: 175px;
       text-overflow: ellipsis;
     }
 
@@ -163,25 +189,38 @@
       border-color: #fff6cc;
     }
 
-    /* Main Stage Card */
+    /* ===== MAIN STAGE CARD ===== */
     .stage {
       position: relative;
       width: 100%;
-      min-height: 540px;
+      min-height: 510px;
       border-radius: 24px;
-      border: 1.4px solid transparent;
+      border: 1.5px solid transparent;
       background:
-        radial-gradient(circle at 50% 18%, rgba(230, 189, 76, 0.14), rgba(6, 5, 3, 0.98) 65%) padding-box,
+        radial-gradient(circle at 50% 15%, rgba(230, 189, 76, 0.13), rgba(5, 4, 3, 0.98) 65%) padding-box,
         var(--gold-grad) border-box;
       box-shadow:
         0 20px 55px rgba(0, 0, 0, 0.92),
         0 0 28px rgba(212, 175, 55, 0.16);
       overflow: hidden;
-      padding: 26px 20px 30px;
+      padding: 24px 24px 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* Used to snap curtains closed instantly before auto-opening on Prev/Next */
+    .stage.instant-reset .curtain-layer,
+    .stage.instant-reset .curtain-panel,
+    .stage.instant-reset .curtain-valance,
+    .stage.instant-reset .curtain-front,
+    .stage.instant-reset .reveal-header,
+    .stage.instant-reset .certificate-card,
+    .stage.instant-reset .portrait-glass-card {
+      transition: none !important;
+      animation: none !important;
     }
 
     /* ===== CURTAIN OVERLAY ===== */
@@ -193,7 +232,7 @@
       align-items: center;
       justify-content: center;
       pointer-events: auto;
-      transition: visibility 0s linear 1.25s;
+      transition: visibility 0s linear 1.15s;
     }
 
     .stage.revealed .curtain-layer {
@@ -210,25 +249,25 @@
         repeating-linear-gradient(
           90deg,
           #050403 0px,
-          #161108 18px,
+          #171108 18px,
           #090704 34px,
-          #1f170a 50px,
+          #21180a 50px,
           #050403 66px
         );
       box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.92);
-      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
     }
 
     .curtain-left {
       left: 0;
-      border-right: 2px solid rgba(230, 189, 76, 0.72);
-      box-shadow: inset -14px 0 30px rgba(0, 0, 0, 0.85), 4px 0 20px rgba(230, 189, 76, 0.25);
+      border-right: 2px solid rgba(230, 189, 76, 0.78);
+      box-shadow: inset -14px 0 30px rgba(0, 0, 0, 0.85), 4px 0 20px rgba(230, 189, 76, 0.28);
     }
 
     .curtain-right {
       right: 0;
-      border-left: 2px solid rgba(230, 189, 76, 0.72);
-      box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.85), -4px 0 20px rgba(230, 189, 76, 0.25);
+      border-left: 2px solid rgba(230, 189, 76, 0.78);
+      box-shadow: inset 14px 0 30px rgba(0, 0, 0, 0.85), -4px 0 20px rgba(230, 189, 76, 0.28);
     }
 
     .stage.revealed .curtain-left {
@@ -239,37 +278,36 @@
       transform: translateX(104%);
     }
 
-    /* Gold Top Valance Swag */
     .curtain-valance {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 16px;
+      height: 14px;
       background: linear-gradient(180deg, #e8c252 0%, #8a5e0d 65%, transparent 100%);
-      opacity: 0.7;
+      opacity: 0.75;
       z-index: 12;
-      transition: opacity 0.6s ease 0.4s;
+      transition: opacity 0.6s ease 0.35s;
     }
 
     .stage.revealed .curtain-valance {
       opacity: 0.2;
     }
 
-    /* Curtain Front Content (Step 1 Preview before Pull) */
+    /* Curtain Front Content */
     .curtain-front {
       position: relative;
       z-index: 15;
       text-align: center;
-      padding: 28px 22px;
-      max-width: 90%;
+      padding: 28px 24px;
+      width: min(90%, 520px);
       border-radius: 20px;
-      background: rgba(6, 5, 3, 0.78);
-      border: 1px solid rgba(230, 189, 76, 0.48);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.9), 0 0 24px rgba(212, 175, 55, 0.2);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      background: rgba(5, 4, 3, 0.88);
+      border: 1.4px solid rgba(230, 189, 76, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.95), 0 0 26px rgba(212, 175, 55, 0.22);
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     .stage.revealed .curtain-front {
@@ -281,76 +319,76 @@
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(230, 189, 76, 0.55);
+      border: 1px solid rgba(230, 189, 76, 0.6);
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 2px;
       color: #f6df96;
       text-transform: uppercase;
       margin-bottom: 14px;
-      background: rgba(230, 189, 76, 0.08);
+      background: rgba(230, 189, 76, 0.1);
     }
 
+    /* High-contrast visible Award Title on Curtain */
     .curtain-award-name {
       font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
-      font-size: clamp(1.25rem, 4.5vw, 1.85rem);
-      font-weight: 700;
+      font-size: clamp(1.3rem, 3.8vw, 1.95rem);
+      font-weight: 800;
       line-height: 1.35;
-      background: var(--gold-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #fffef7;
+      text-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.98),
+        0 0 22px rgba(230, 189, 76, 0.55);
       margin-bottom: 10px;
     }
 
     .curtain-hint {
-      font-size: 0.76rem;
-      color: rgba(255, 243, 184, 0.65);
-      letter-spacing: 0.5px;
+      font-size: 0.78rem;
+      color: rgba(255, 243, 184, 0.74);
+      letter-spacing: 0.4px;
       margin-bottom: 22px;
     }
 
     .reveal-btn {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 13px 28px;
+      padding: 13px 30px;
       border-radius: 999px;
       border: 1.5px solid #fff5c4;
       background: var(--gold-grad);
       color: #090703;
       font-family: 'Cinzel', serif;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 6px 26px rgba(230, 189, 76, 0.5);
+      box-shadow: 0 6px 26px rgba(230, 189, 76, 0.52);
       transition: transform 0.18s ease, box-shadow 0.25s ease;
-      overflow: hidden;
       touch-action: manipulation;
     }
 
     .reveal-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 32px rgba(255, 232, 138, 0.72);
+      box-shadow: 0 10px 32px rgba(255, 232, 138, 0.75);
     }
 
-    .reveal-btn:active {
-      transform: scale(0.96);
-    }
+    .reveal-btn:active { transform: scale(0.96); }
 
     /* ===== REVEALED CONTENT SEQUENCE ===== */
 
-    /* 1. Award Name Header */
+    /* 1. High-Visibility Award Title Plaque */
     .reveal-header {
       text-align: center;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       opacity: 0;
       transform: translateY(-14px);
-      transition: opacity 0.65s ease 0.35s, transform 0.65s ease 0.35s;
+      transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
     }
 
     .stage.revealed .reveal-header {
@@ -358,24 +396,57 @@
       transform: translateY(0);
     }
 
+    .reveal-title-plaque {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 12px 26px;
+      max-width: 100%;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 13, 8, 0.96) 0%, rgba(4, 4, 4, 0.98) 100%);
+      border: 1.2px solid rgba(235, 196, 86, 0.65);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.85),
+        0 0 20px rgba(230, 189, 76, 0.22),
+        inset 0 1px 0 rgba(255, 248, 214, 0.22);
+    }
+
     .reveal-step-tag {
       font-size: 0.66rem;
       letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: rgba(230, 189, 76, 0.82);
-      margin-bottom: 6px;
+      color: #e6bd4c;
+      font-weight: 700;
     }
 
     .reveal-award-title {
       font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
-      font-size: clamp(1.2rem, 4.2vw, 1.7rem);
-      font-weight: 700;
+      font-size: clamp(1.22rem, 3.2vw, 1.78rem);
+      font-weight: 800;
       line-height: 1.3;
-      background: var(--gold-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 24px rgba(230, 189, 76, 0.25);
+      color: #ffffff;
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.98),
+        0 0 18px rgba(230, 189, 76, 0.55);
+    }
+
+    /* Responsive Body Grid (Side-by-side on Laptop, Stacked on Phone) */
+    .reveal-body {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .reveal-body {
+        grid-template-columns: 1.38fr 0.82fr;
+        gap: 26px;
+        align-items: center;
+      }
     }
 
     /* 2. Aesthetic Certificate Card */
@@ -386,7 +457,7 @@
       padding: 24px 22px 20px;
       border-radius: 18px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(230, 189, 76, 0.14), transparent 65%),
+        radial-gradient(circle at 50% 0%, rgba(230, 189, 76, 0.13), transparent 65%),
         linear-gradient(160deg, #110e07 0%, #050403 55%, #0d0a05 100%);
       border: 1.2px solid rgba(230, 189, 76, 0.72);
       box-shadow:
@@ -396,8 +467,8 @@
       text-align: center;
       overflow: hidden;
       opacity: 0;
-      transform: translateY(24px) scale(0.95);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+      transform: translateY(22px) scale(0.96);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
     }
 
     .stage.revealed .certificate-card {
@@ -405,7 +476,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Certificate Shimmer Sweep */
     .certificate-card::after {
       content: "";
       position: absolute;
@@ -419,7 +489,7 @@
     }
 
     .stage.revealed .certificate-card::after {
-      animation: certSweep 1.3s ease 1.15s 1 forwards;
+      animation: certSweep 1.25s ease 1s 1 forwards;
     }
 
     @keyframes certSweep {
@@ -430,7 +500,7 @@
     .cert-org {
       font-family: 'Cinzel', serif;
       font-size: 0.68rem;
-      letter-spacing: 2.4px;
+      letter-spacing: 2.2px;
       color: #e6bd4c;
       font-weight: 700;
       text-transform: uppercase;
@@ -456,13 +526,13 @@
       font-size: 0.68rem;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.62);
+      color: rgba(255, 243, 184, 0.66);
       margin-bottom: 5px;
     }
 
     .cert-winner {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.25rem, 4.4vw, 1.65rem);
+      font-size: clamp(1.25rem, 3.5vw, 1.65rem);
       font-weight: 800;
       background: var(--gold-text);
       -webkit-background-clip: text;
@@ -473,70 +543,76 @@
 
     .cert-for {
       font-size: 0.72rem;
-      color: rgba(246, 224, 152, 0.72);
-      margin-bottom: 6px;
+      color: rgba(246, 224, 152, 0.74);
+      margin-bottom: 8px;
     }
 
+    /* High-Visibility Award Pill inside Certificate */
     .cert-award-pill {
       display: inline-block;
-      padding: 5px 14px;
+      padding: 7px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(230, 189, 76, 0.45);
-      background: rgba(230, 189, 76, 0.08);
+      border: 1.4px solid #e8c252;
+      background: #040404;
       font-family: 'Cinzel', 'Noto Sans Malayalam', serif;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #fff3b8;
-      margin-bottom: 12px;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(230, 189, 76, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8), 0 0 12px rgba(230, 189, 76, 0.22);
+      margin-bottom: 14px;
     }
 
+    /* Malayalam-only Subtitle */
     .cert-reason {
-      font-size: 0.84rem;
-      line-height: 1.55;
-      font-style: italic;
-      color: rgba(255, 248, 224, 0.88);
-      max-width: 470px;
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.75;
+      font-style: normal;
+      color: #fffaf0;
+      max-width: 480px;
       margin: 0 auto 18px;
+      padding: 0 4px;
     }
 
     .cert-footer {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding-top: 12px;
-      border-top: 1px solid rgba(230, 189, 76, 0.22);
+      border-top: 1px solid rgba(230, 189, 76, 0.24);
     }
 
     .cert-seal-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       text-align: left;
     }
 
+    /* Round Logo Container (Certificate Seal) */
     .wax-seal {
-      width: 42px;
-      height: 42px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #fff6c9 0%, #e6bd4c 42%, #8e610c 100%);
-      color: #090703;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 0.85rem;
+      border: 1.6px solid #e8c252;
+      background: #080603;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(230, 189, 76, 0.48), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 16px rgba(230, 189, 76, 0.48);
       flex-shrink: 0;
     }
 
     .cert-batch-mini {
       font-size: 0.62rem;
       letter-spacing: 1.2px;
-      color: rgba(246, 224, 152, 0.75);
+      color: rgba(246, 224, 152, 0.8);
       text-transform: uppercase;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .cert-sig-block {
@@ -545,22 +621,22 @@
 
     .cert-sig-script {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: #f4d26c;
       line-height: 1;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .cert-sig-label {
       font-size: 0.62rem;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.68);
-      border-top: 1px solid rgba(230, 189, 76, 0.4);
+      color: rgba(255, 243, 184, 0.72);
+      border-top: 1px solid rgba(230, 189, 76, 0.42);
       padding-top: 4px;
     }
 
-    /* 3. Glassmorphism Rounded Rectangle Portrait Card (Thin Sleek Golden Outline) */
+    /* 3. Glassmorphism Rounded Rectangle Portrait Card */
     .portrait-glass-card {
       position: relative;
       width: 100%;
@@ -569,13 +645,13 @@
       border-radius: 22px;
       background: linear-gradient(
         145deg,
-        rgba(255, 245, 200, 0.11) 0%,
+        rgba(255, 245, 200, 0.12) 0%,
         rgba(255, 232, 150, 0.04) 48%,
-        rgba(12, 10, 6, 0.65) 100%
+        rgba(12, 10, 6, 0.68) 100%
       );
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(235, 196, 86, 0.78);
+      border: 1px solid rgba(235, 196, 86, 0.82);
       box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.85),
         0 0 22px rgba(230, 189, 76, 0.2),
@@ -586,8 +662,8 @@
       align-items: center;
       gap: 12px;
       opacity: 0;
-      transform: translateY(34px) scale(0.92);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.3s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.3s;
+      transform: translateY(28px) scale(0.93);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.05s;
     }
 
     .stage.revealed .portrait-glass-card {
@@ -601,9 +677,9 @@
       aspect-ratio: 4 / 5;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(240, 201, 84, 0.82);
+      border: 1px solid rgba(240, 201, 84, 0.85);
       background:
-        radial-gradient(circle at 50% 35%, rgba(230, 189, 76, 0.22), rgba(8, 7, 5, 0.92) 72%);
+        radial-gradient(circle at 50% 35%, rgba(230, 189, 76, 0.22), rgba(8, 7, 5, 0.94) 72%);
       box-shadow:
         0 8px 24px rgba(0, 0, 0, 0.7),
         0 0 14px rgba(230, 189, 76, 0.18);
@@ -634,8 +710,8 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      border: 1.2px solid rgba(240, 201, 84, 0.8);
-      background: linear-gradient(145deg, rgba(230, 189, 76, 0.2), rgba(10, 8, 4, 0.9));
+      border: 1.2px solid rgba(240, 201, 84, 0.82);
+      background: linear-gradient(145deg, rgba(230, 189, 76, 0.2), rgba(10, 8, 4, 0.92));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -650,36 +726,35 @@
       font-size: 0.66rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: rgba(255, 243, 184, 0.52);
+      color: rgba(255, 243, 184, 0.56);
     }
 
     .portrait-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-align: center;
-      background: var(--gold-text);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #fffef5;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 12px rgba(230, 189, 76, 0.35);
     }
 
     .portrait-tag {
       font-size: 0.64rem;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: rgba(246, 224, 152, 0.68);
+      color: #e6bd4c;
       margin-top: -6px;
     }
 
-    /* Bottom Action & Navigation Bar */
+    /* ===== BOTTOM NAVIGATION BAR ===== */
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      padding: 4px 2px;
     }
 
     .nav-group {
@@ -689,11 +764,12 @@
     }
 
     .gold-btn {
-      padding: 10px 18px;
+      min-height: 40px;
+      padding: 9px 18px;
       border-radius: 999px;
-      border: 1.2px solid rgba(230, 189, 76, 0.65);
+      border: 1.2px solid rgba(230, 189, 76, 0.68);
       background: linear-gradient(180deg, #17130a 0%, #050403 100%);
-      color: #fff2b2;
+      color: #fff4c4;
       font-family: 'Cinzel', serif;
       font-size: 0.76rem;
       font-weight: 700;
@@ -721,29 +797,88 @@
 
     .progress-text {
       font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       letter-spacing: 1.6px;
-      color: rgba(246, 224, 152, 0.85);
+      color: #f6df96;
+      min-width: 68px;
+      text-align: center;
     }
 
-    @media (max-width: 520px) {
+    /* ===== PHONE OPTIMIZATION ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 10px 22px;
+        justify-content: flex-start;
+      }
+
+      .top-bar {
+        padding: 10px 12px;
+        justify-content: center;
+      }
+
+      .brand-block {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .top-controls {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .pill-select {
+        flex: 1;
+        max-width: 210px;
+      }
+
       .stage {
-        padding: 20px 14px 24px;
-        min-height: 500px;
+        padding: 18px 12px 22px;
+        min-height: 470px;
+        border-radius: 18px;
+        gap: 16px;
       }
+
+      .reveal-title-plaque {
+        width: 100%;
+        padding: 10px 14px;
+      }
+
       .certificate-card {
-        padding: 20px 15px 16px;
+        padding: 18px 14px 16px;
       }
+
+      .cert-reason {
+        font-size: 0.88rem;
+      }
+
       .cert-footer {
         flex-direction: column;
         align-items: center;
         text-align: center;
+        gap: 10px;
       }
+
       .cert-sig-block {
         text-align: center;
       }
+
+      .portrait-glass-card {
+        max-width: 255px;
+      }
+
       .nav-bar {
         justify-content: center;
+      }
+
+      .nav-group {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .gold-btn {
+        padding: 9px 15px;
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -751,13 +886,20 @@
 <body>
   <div class="sparkles" id="sparkles" aria-hidden="true"></div>
 
-  <audio id="bgmAudio" loop preload="metadata" playsinline></audio>
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
 
   <main class="wrap">
     <!-- Top Bar -->
     <header class="top-bar">
       <div class="brand-block">
-        <div class="brand-seal">MA</div>
+        <div class="brand-seal">
+          <img
+            src="Adholokam_logo.jpg"
+            alt="MAC Adholokam Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="seal-fallback">MA</span>
+        </div>
         <div>
           <div class="brand-title">MAC ADHOLOKAM AWARDS</div>
           <div class="brand-sub">MSW 2025–2027</div>
@@ -786,47 +928,59 @@
         </div>
       </div>
 
-      <!-- 1. Award Name -->
+      <!-- 1. High-Visibility Award Title -->
       <div class="reveal-header">
-        <div class="reveal-step-tag" id="revealStepTag">MAC ADHOLOKAM • AWARD 01 OF 29</div>
-        <h2 class="reveal-award-title" id="revealTitle"></h2>
+        <div class="reveal-title-plaque">
+          <div class="reveal-step-tag" id="revealStepTag">MAC ADHOLOKAM • AWARD 01 OF 29</div>
+          <h2 class="reveal-award-title" id="revealTitle"></h2>
+        </div>
       </div>
 
-      <!-- 2. Certificate -->
-      <article class="certificate-card">
-        <div class="cert-org">MAC ADHOLOKAM • MSW 2025–2027</div>
-        <div class="cert-heading">Certificate of Honor</div>
-        <div class="cert-divider"></div>
+      <!-- Side-by-Side on Laptop / Stacked on Phone -->
+      <div class="reveal-body">
+        <!-- 2. Certificate -->
+        <article class="certificate-card">
+          <div class="cert-org">MAC ADHOLOKAM • MSW 2025–2027</div>
+          <div class="cert-heading">Certificate of Honor</div>
+          <div class="cert-divider"></div>
 
-        <div class="cert-presented">Proudly Presented To</div>
-        <div class="cert-winner" id="certWinner"></div>
+          <div class="cert-presented">Proudly Presented To</div>
+          <div class="cert-winner" id="certWinner"></div>
 
-        <div class="cert-for">In Official Recognition Of The Title</div>
-        <div class="cert-award-pill" id="certAward"></div>
+          <div class="cert-for">In Official Recognition Of The Title</div>
+          <div class="cert-award-pill" id="certAward"></div>
 
-        <p class="cert-reason" id="certReason"></p>
+          <p class="cert-reason" id="certReason"></p>
 
-        <div class="cert-footer">
-          <div class="cert-seal-wrap">
-            <div class="wax-seal">MA</div>
-            <div class="cert-batch-mini">
-              MAC ADHOLOKAM<br />
-              MSW 2025–2027
+          <div class="cert-footer">
+            <div class="cert-seal-wrap">
+              <div class="wax-seal">
+                <img
+                  src="Adholokam_logo.jpg"
+                  alt="MAC Adholokam Logo"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="seal-fallback">MA</span>
+              </div>
+              <div class="cert-batch-mini">
+                MAC ADHOLOKAM<br />
+                MSW 2025–2027
+              </div>
+            </div>
+
+            <div class="cert-sig-block">
+              <div class="cert-sig-script">Batch Council</div>
+              <div class="cert-sig-label">Approved by the Batch Council</div>
             </div>
           </div>
+        </article>
 
-          <div class="cert-sig-block">
-            <div class="cert-sig-script">Batch Council</div>
-            <div class="cert-sig-label">Approved by the Batch Council</div>
-          </div>
+        <!-- 3. Winner Glassmorphism Rounded Rectangle Portrait Card -->
+        <div class="portrait-glass-card">
+          <div class="photo-frame" id="photoFrame"></div>
+          <div class="portrait-name" id="portraitName"></div>
+          <div class="portrait-tag">Award Recipient</div>
         </div>
-      </article>
-
-      <!-- 3. Winner Glassmorphism Rounded Rectangle Card -->
-      <div class="portrait-glass-card">
-        <div class="photo-frame" id="photoFrame"></div>
-        <div class="portrait-name" id="portraitName"></div>
-        <div class="portrait-tag">Award Recipient</div>
       </div>
     </section>
 
@@ -863,7 +1017,9 @@
     const audioToggleBtn = document.getElementById("audioToggleBtn");
 
     let currentIndex = 0;
-    let isMuted = false;
+    let userMuted = false;
+    let currentTrack = "";
+    let autoRevealTimer = null;
 
     // Generate subtle gold sparkles
     const sparkWrap = document.getElementById("sparkles");
@@ -895,9 +1051,9 @@
         .join("");
     }
 
-    // Subtle golden harp/chime sound when curtain opens (Web Audio API)
+    // Soft golden reveal chime
     function playRevealChime() {
-      if (isMuted) return;
+      if (userMuted) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
@@ -907,20 +1063,20 @@
           const gain = ctx.createGain();
           osc.type = "triangle";
           osc.frequency.value = freq;
-          const start = ctx.currentTime + i * 0.085;
+          const start = ctx.currentTime + i * 0.08;
           gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.09, start + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.9);
+          gain.gain.exponentialRampToValueAtTime(0.075, start + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.85);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start(start);
-          osc.stop(start + 0.95);
+          osc.stop(start + 0.9);
         });
       } catch (e) {}
     }
 
     function updateAudioButton() {
-      if (!bgmAudio.paused && !isMuted) {
+      if (!bgmAudio.paused && !userMuted) {
         audioToggleBtn.textContent = "🔊 Audio On";
         audioToggleBtn.classList.add("active");
       } else {
@@ -929,14 +1085,22 @@
       }
     }
 
-    function playAwardAudio(award) {
-      if (isMuted) return;
-      const src = award.audio && award.audio.trim() ? award.audio.trim() : DEFAULT_AUDIO;
-      if (!bgmAudio.src || !bgmAudio.src.endsWith(src)) {
-        bgmAudio.src = src;
+    // Plays continuously once started; never restarts or stops unless user clicks Audio Off
+    function ensureAudioPlaying(award) {
+      if (userMuted) return;
+      const desiredTrack = (award && award.audio && award.audio.trim())
+        ? award.audio.trim()
+        : DEFAULT_AUDIO;
+
+      if (currentTrack !== desiredTrack) {
+        currentTrack = desiredTrack;
+        bgmAudio.src = desiredTrack;
+        bgmAudio.volume = 0.45;
+        bgmAudio.play().then(updateAudioButton).catch(updateAudioButton);
+      } else if (bgmAudio.paused) {
+        bgmAudio.volume = 0.45;
+        bgmAudio.play().then(updateAudioButton).catch(updateAudioButton);
       }
-      bgmAudio.volume = 0.42;
-      bgmAudio.play().then(updateAudioButton).catch(updateAudioButton);
     }
 
     function renderPhoto(award) {
@@ -965,30 +1129,35 @@
 
       const note = document.createElement("div");
       note.className = "placeholder-note";
-      note.textContent = name === "To Be Announced" ? "Awaiting Reveal" : "Portrait Loading Soon";
+      note.textContent = name === "To Be Announced" ? "Awaiting Reveal" : "Portrait Coming Soon";
 
       box.appendChild(circle);
       box.appendChild(note);
       photoFrame.appendChild(box);
     }
 
-    function loadAward(index, keepAudioPaused = true) {
+    function openCurtains() {
+      const award = AWARDS[currentIndex];
+      stage.classList.add("revealed");
+      playRevealChime();
+      ensureAudioPlaying(award);
+    }
+
+    function loadAward(index, autoOpen = false) {
+      clearTimeout(autoRevealTimer);
       currentIndex = (index + AWARDS.length) % AWARDS.length;
       const award = AWARDS[currentIndex];
       const num = String(award.id).padStart(2, "0");
       const total = String(AWARDS.length).padStart(2, "0");
 
-      // Reset curtain closed for step-by-step showcase
+      // Snap curtains closed cleanly before updating content
+      stage.classList.add("instant-reset");
       stage.classList.remove("revealed");
-      if (keepAudioPaused) {
-        bgmAudio.pause();
-        updateAudioButton();
-      }
 
       const winnerText = award.winner && award.winner.trim() ? award.winner.trim() : "To Be Announced";
       const reasonText = award.reason && award.reason.trim()
         ? `“${award.reason.trim()}”`
-        : "“Official citation will be revealed soon by the MAC Adholokam Batch Council.”";
+        : "“ബാച്ച് കൗൺസിൽ ഉടൻ പ്രഖ്യാപിക്കുന്നതാണ്.”";
 
       curtainCounter.textContent = `AWARD ${num} OF ${total}`;
       curtainTitle.textContent = award.title;
@@ -1010,47 +1179,54 @@
         url.searchParams.set("a", award.id);
         window.history.replaceState({}, "", url);
       } catch (e) {}
+
+      // Force browser reflow so instant-reset finishes before animating open
+      void stage.offsetWidth;
+      stage.classList.remove("instant-reset");
+
+      if (autoOpen) {
+        ensureAudioPlaying(award);
+        autoRevealTimer = setTimeout(() => {
+          openCurtains();
+        }, 120);
+      }
     }
 
-    function openCurtains() {
-      const award = AWARDS[currentIndex];
-      stage.classList.add("revealed");
-      playRevealChime();
-      playAwardAudio(award);
-    }
-
+    // First-time manual curtain reveal
     document.getElementById("revealBtn").addEventListener("click", openCurtains);
 
+    // PREV & NEXT auto-open the curtain and keep Indrajaalam.mp3 playing
     document.getElementById("prevBtn").addEventListener("click", () => {
-      loadAward(currentIndex - 1);
+      loadAward(currentIndex - 1, true);
     });
 
     document.getElementById("nextBtn").addEventListener("click", () => {
-      loadAward(currentIndex + 1);
+      loadAward(currentIndex + 1, true);
     });
 
-    document.getElementById("replayBtn").addEventListener("click", () => {
-      stage.classList.remove("revealed");
-      bgmAudio.pause();
-      bgmAudio.currentTime = 0;
-      updateAudioButton();
-    });
-
+    // Dropdown also auto-opens the selected award while keeping audio playing
     awardSelect.addEventListener("change", (e) => {
-      loadAward(parseInt(e.target.value, 10));
+      loadAward(parseInt(e.target.value, 10), true);
     });
 
+    // Replay re-runs the curtain reveal animation without stopping the music
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      loadAward(currentIndex, true);
+    });
+
+    // Manual audio mute/unmute toggle
     audioToggleBtn.addEventListener("click", () => {
       if (bgmAudio.paused) {
-        isMuted = false;
-        playAwardAudio(AWARDS[currentIndex]);
+        userMuted = false;
+        ensureAudioPlaying(AWARDS[currentIndex]);
       } else {
-        isMuted = true;
+        userMuted = true;
         bgmAudio.pause();
         updateAudioButton();
       }
     });
 
+    // Share current award link
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareBtn");
       const award = AWARDS[currentIndex];
@@ -1081,11 +1257,11 @@
       }
     });
 
-    // Check URL for direct award link (?a=3)
+    // Load initial award (curtain stays closed on first arrival until tapped)
     const params = new URLSearchParams(window.location.search);
     const startId = parseInt(params.get("a"), 10);
     const startIdx = !isNaN(startId) ? AWARDS.findIndex(a => a.id === startId) : 0;
-    loadAward(startIdx >= 0 ? startIdx : 0);
+    loadAward(startIdx >= 0 ? startIdx : 0, false);
   </script>
 </body>
 </html>
